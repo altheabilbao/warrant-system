@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="display-5">
+        <i class="fas fa-chart-bar"></i> Reports
+    </h1>
+    <button onclick="window.print()" class="btn btn-outline-primary btn-lg">
+        <i class="fas fa-print"></i> Print
+    </button>
+</div>
+
+<!-- Daily Served Warrants -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-light border-0">
+        <h5 class="mb-0">
+            <i class="fas fa-calendar-day text-success"></i> Daily Served Warrants
+        </h5>
+        <small class="text-muted">Today</small>
+    </div>
+    <div class="card-body">
+        {% if daily_served %}
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Case No</th>
+                        <th>Offense</th>
+                        <th>Place Served</th>
+                        <th>Officer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for warrant in daily_served %}
+                    <tr>
+                        <td><strong>{{ warrant.name }}</strong></td>
+                        <td>{{ warrant.case_number }}</td>
+                        <td>{{ warrant.offense }}</td>
+                        <td>{{ warrant.place_served }}</td>
+                        <td>{{ warrant.officer_name }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="text-muted mt-2">
+            <strong>Total:</strong> {{ daily_served|length }} warrant(s) served today
+        </p>
+        {% else %}
+        <div class="alert alert-info mb-0" role="alert">
+            <i class="fas fa-info-circle"></i> No warrants served today
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Monthly Served Warrants -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-light border-0">
+        <h5 class="mb-0">
+            <i class="fas fa-calendar-alt text-success"></i> Monthly Served Warrants
+        </h5>
+        <small class="text-muted">Last 30 Days</small>
+    </div>
+    <div class="card-body">
+        {% if monthly_served %}
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Case No</th>
+                        <th>Offense</th>
+                        <th>Date Served</th>
+                        <th>Place Served</th>
+                        <th>Officer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for warrant in monthly_served %}
+                    <tr>
+                        <td><strong>{{ warrant.name }}</strong></td>
+                        <td>{{ warrant.case_number }}</td>
+                        <td>{{ warrant.offense }}</td>
+                        <td>{{ warrant.date_served.strftime('%Y-%m-%d') if warrant.date_served else 'N/A' }}</td>
+                        <td>{{ warrant.place_served }}</td>
+                        <td>{{ warrant.officer_name }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="text-muted mt-2">
+            <strong>Total:</strong> {{ monthly_served|length }} warrant(s) served in the last 30 days
+        </p>
+        {% else %}
+        <div class="alert alert-info mb-0" role="alert">
+            <i class="fas fa-info-circle"></i> No warrants served in the last 30 days
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Pending Warrants -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-light border-0">
+        <h5 class="mb-0">
+            <i class="fas fa-hourglass-half text-warning"></i> Pending Warrants
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if pending %}
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Case No</th>
+                        <th>Offense</th>
+                        <th>Barangay</th>
+                        <th>Date Issued</th>
+                        <th>Officer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for warrant in pending %}
+                    <tr>
+                        <td><strong>{{ warrant.name }}</strong></td>
+                        <td>{{ warrant.case_number }}</td>
+                        <td>{{ warrant.offense }}</td>
+                        <td>{{ warrant.barangay }}</td>
+                        <td>{{ warrant.date_issued.strftime('%Y-%m-%d') if warrant.date_issued else 'N/A' }}</td>
+                        <td>{{ warrant.officer_name if warrant.officer_name else 'Not assigned' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="text-muted mt-2">
+            <strong>Total:</strong> {{ pending|length }} warrant(s) pending
+        </p>
+        {% else %}
+        <div class="alert alert-info mb-0" role="alert">
+            <i class="fas fa-check-circle"></i> No pending warrants
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Unserved Warrants -->
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-light border-0">
+        <h5 class="mb-0">
+            <i class="fas fa-times-circle text-danger"></i> Unserved Warrants
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if unserved %}
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Case No</th>
+                        <th>Offense</th>
+                        <th>Barangay</th>
+                        <th>Date Issued</th>
+                        <th>Officer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for warrant in unserved %}
+                    <tr>
+                        <td><strong>{{ warrant.name }}</strong></td>
+                        <td>{{ warrant.case_number }}</td>
+                        <td>{{ warrant.offense }}</td>
+                        <td>{{ warrant.barangay }}</td>
+                        <td>{{ warrant.date_issued.strftime('%Y-%m-%d') if warrant.date_issued else 'N/A' }}</td>
+                        <td>{{ warrant.officer_name if warrant.officer_name else 'Not assigned' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="text-muted mt-2">
+            <strong>Total:</strong> {{ unserved|length }} warrant(s) unserved
+        </p>
+        {% else %}
+        <div class="alert alert-info mb-0" role="alert">
+            <i class="fas fa-check-circle"></i> No unserved warrants
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style media="print">
+    .btn, nav, footer, .d-flex.justify-content-between {
+        display: none !important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit User{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light border-0">
+                <h3 class="mb-0">
+                    <i class="fas fa-user-edit text-warning"></i> Edit User
+                </h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">
+                            <i class="fas fa-user"></i> Full Name *
+                        </label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="name" 
+                            name="name" 
+                            value="{{ user.name }}"
+                            required
+                        >
+                        <div class="invalid-feedback">Full name is required</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-at"></i> Username
+                        </label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            value="{{ user.username }}"
+                            readonly
+                        >
+                        <small class="text-muted">Username cannot be changed</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="role" class="form-label">
+                            <i class="fas fa-user-tag"></i> Role *
+                        </label>
+                        <select class="form-select" id="role" name="role" required>
+                            <option value="Admin" {% if user.role == 'Admin' %}selected{% endif %}>Admin</option>
+                            <option value="Warrant Officer" {% if user.role == 'Warrant Officer' %}selected{% endif %}>Warrant Officer</option>
+                            <option value="Station Commander" {% if user.role == 'Station Commander' %}selected{% endif %}>Station Commander</option>
+                        </select>
+                        <div class="invalid-feedback">Role is required</div>
+                    </div>
+
+                    <div class="form-check form-switch mb-3">
+                        <input 
+                            class="form-check-input" 
+                            type="checkbox" 
+                            id="active" 
+                            name="active"
+                            {% if user.active %}checked{% endif %}
+                        >
+                        <label class="form-check-label" for="active">
+                            <i class="fas fa-check-circle"></i> Active
+                        </label>
+                        <small class="text-muted d-block mt-1">Unchecked = User is inactive and cannot login</small>
+                    </div>
+
+                    <div class="alert alert-info" role="alert">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Note:</strong> To reset the user's password, they should use a password reset feature or contact an administrator.
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('user_list') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-warning btn-lg">
+                            <i class="fas fa-save"></i> Update User
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        'use strict';
+        window.addEventListener('load', function () {
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        }, false);
+    })();
+</script>
+{% endblock %}

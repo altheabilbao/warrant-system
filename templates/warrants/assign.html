@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Assign Warrant{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light border-0">
+                <h3 class="mb-0">
+                    <i class="fas fa-user-shield text-primary"></i> Assign Warrant to Officer
+                </h3>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info mb-4" role="alert">
+                    <strong><i class="fas fa-info-circle"></i> Warrant Details:</strong><br>
+                    <strong>Name:</strong> {{ warrant.name }}<br>
+                    <strong>Case No:</strong> {{ warrant.case_number }}<br>
+                    <strong>Offense:</strong> {{ warrant.offense }}<br>
+                    <strong>Barangay:</strong> {{ warrant.barangay }}
+                </div>
+
+                <form method="POST" class="needs-validation" novalidate>
+                    <div class="mb-4">
+                        <label for="officer_id" class="form-label">
+                            <i class="fas fa-user-tie"></i> Select Officer to Assign *
+                        </label>
+                        <select 
+                            class="form-select form-control-lg" 
+                            id="officer_id" 
+                            name="officer_id" 
+                            required
+                        >
+                            <option value="">-- Select an Officer --</option>
+                            {% for officer in officers %}
+                            <option value="{{ officer.user_id }}">
+                                {{ officer.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <div class="invalid-feedback">Please select an officer</div>
+                    </div>
+
+                    {% if not officers %}
+                    <div class="alert alert-warning" role="alert">
+                        <i class="fas fa-exclamation-triangle"></i> No active officers available. Please activate officers first in the user management section.
+                    </div>
+                    {% endif %}
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('view_warrant', warrant_id=warrant.warrant_id) }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg" {% if not officers %}disabled{% endif %}>
+                            <i class="fas fa-check"></i> Assign Officer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        'use strict';
+        window.addEventListener('load', function () {
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        }, false);
+    })();
+</script>
+{% endblock %}

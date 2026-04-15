@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+
+{% block title %}View Warrant{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="display-5">
+        <i class="fas fa-file-contract"></i> Warrant Details
+    </h1>
+    <div>
+        {% if session.get('role') in ['Admin', 'Warrant Officer'] %}
+        <a href="{{ url_for('edit_warrant', warrant_id=warrant.warrant_id) }}" class="btn btn-warning btn-lg">
+            <i class="fas fa-edit"></i> Edit
+        </a>
+        {% endif %}
+        <a href="{{ url_for('warrant_list') }}" class="btn btn-outline-secondary btn-lg">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Mugshot Photo Card -->
+        {% if warrant.mugshot_filename %}
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-info text-white border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-camera"></i> Mugshot Photo
+                </h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('uploaded_file', filename=warrant.mugshot_filename) }}" alt="Mugshot of {{ warrant.name }}" class="img-fluid rounded" style="max-width: 300px; max-height: 400px;">
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-user"></i> Personal Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Name</p>
+                        <h5>{{ warrant.name }}</h5>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Alias/Nickname</p>
+                        <h5>{{ warrant.alias if warrant.alias else 'N/A' }}</h5>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Barangay</p>
+                        <h5>{{ warrant.barangay }}</h5>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Address</p>
+                        <p>{{ warrant.address }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-gavel"></i> Warrant Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Case Number</p>
+                        <h5><code>{{ warrant.case_number }}</code></h5>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Offense</p>
+                        <h5>{{ warrant.offense }}</h5>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Court</p>
+                        <h5>{{ warrant.court }}</h5>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Judge</p>
+                        <h5>{{ warrant.judge }}</h5>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Date Issued</p>
+                        <h5>{{ warrant.date_issued.strftime('%B %d, %Y') if warrant.date_issued else 'N/A' }}</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if warrant.status == 'Served' %}
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-check-circle text-success"></i> Service Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Date Served</p>
+                        <h5>{{ warrant.date_served.strftime('%B %d, %Y') if warrant.date_served else 'N/A' }}</h5>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-muted small mb-1">Place Served</p>
+                        <h5>{{ warrant.place_served if warrant.place_served else 'N/A' }}</h5>
+                    </div>
+                </div>
+                {% if warrant.remarks %}
+                <div class="row">
+                    <div class="col-12">
+                        <p class="text-muted small mb-1">Remarks</p>
+                        <p>{{ warrant.remarks }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Status Card -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle"></i> Status
+                </h5>
+            </div>
+            <div class="card-body text-center">
+                <span class="badge 
+                    {% if warrant.status == 'Served' %}
+                        bg-success
+                    {% elif warrant.status == 'Pending' %}
+                        bg-warning
+                    {% elif warrant.status == 'Unserved' %}
+                        bg-danger
+                    {% else %}
+                        bg-secondary
+                    {% endif %}
+                    fs-5 py-2 px-3
+                ">
+                    {{ warrant.status }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Assignment Card -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-light border-0 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-user-shield"></i> Assigned Officer
+                </h5>
+                {% if session.get('role') == 'Admin' %}
+                <a href="{{ url_for('assign_warrant', warrant_id=warrant.warrant_id) }}" class="btn btn-sm btn-primary">
+                    <i class="fas fa-edit"></i>
+                </a>
+                {% endif %}
+            </div>
+            <div class="card-body text-center">
+                {% if warrant.assigned_officer_name %}
+                <h5>{{ warrant.assigned_officer_name }}</h5>
+                <p class="text-muted small mb-0">Officer</p>
+                {% else %}
+                <p class="text-muted">Not yet assigned</p>
+                {% if session.get('role') == 'Admin' %}
+                <a href="{{ url_for('assign_warrant', warrant_id=warrant.warrant_id) }}" class="btn btn-sm btn-primary mt-2">
+                    <i class="fas fa-plus-circle"></i> Assign Officer
+                </a>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Actions Card -->
+        {% if session.get('role') in ['Admin', 'Warrant Officer'] %}
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-cogs"></i> Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('update_status', warrant_id=warrant.warrant_id) }}" class="btn btn-primary w-100 mb-2">
+                    <i class="fas fa-sync-alt"></i> Update Status
+                </a>
+                <a href="{{ url_for('edit_warrant', warrant_id=warrant.warrant_id) }}" class="btn btn-warning w-100 mb-2">
+                    <i class="fas fa-edit"></i> Edit Warrant
+                </a>
+                {% if session.get('role') == 'Admin' %}
+                <form method="POST" action="{{ url_for('delete_warrant', warrant_id=warrant.warrant_id) }}">
+                    <button type="submit" class="btn btn-danger w-100" onclick="return confirm('Are you sure you want to delete this warrant?')">
+                        <i class="fas fa-trash"></i> Delete Warrant
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Metadata -->
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-header bg-light border-0">
+                <h5 class="mb-0">
+                    <i class="fas fa-history"></i> Metadata
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="small mb-2">
+                    <strong>Created:</strong><br>
+                    {{ warrant.created_at.strftime('%Y-%m-%d %H:%M') if warrant.created_at else 'N/A' }}
+                </p>
+                <p class="small mb-0">
+                    <strong>Updated:</strong><br>
+                    {{ warrant.updated_at.strftime('%Y-%m-%d %H:%M') if warrant.updated_at else 'N/A' }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

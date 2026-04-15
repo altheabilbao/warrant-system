@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+
+{% block title %}Create New Warrant{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light border-0">
+                <h3 class="mb-0">
+                    <i class="fas fa-file-contract text-primary"></i> Create New Warrant
+                </h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" class="needs-validation" novalidate enctype="multipart/form-data">
+                    <!-- Mugshot Photo Upload Section -->
+                    <div class="card bg-light mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-camera"></i> Mugshot Photo Upload
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <label for="mugshot" class="form-label">
+                                        <i class="fas fa-image"></i> Upload Mugshot Photo (Optional)
+                                    </label>
+                                    <input 
+                                        type="file" 
+                                        class="form-control" 
+                                        id="mugshot" 
+                                        name="mugshot" 
+                                        accept="image/*"
+                                        onchange="previewImage(event)"
+                                    >
+                                    <small class="text-muted d-block mt-2">
+                                        <i class="fas fa-info-circle"></i> Supported formats: JPG, PNG, GIF, BMP (Max 16MB)
+                                    </small>
+                                </div>
+                                <div class="col-md-4">
+                                    <div id="imagePreview" class="text-center">
+                                        <img id="previewImg" src="" alt="Preview" style="display: none; max-width: 100%; max-height: 200px; border-radius: 8px; border: 2px dashed #ccc; padding: 5px;">
+                                        <div id="noImageText" class="text-muted py-4">
+                                            <i class="fas fa-camera fa-3x"></i>
+                                            <p class="mt-2">No image selected</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information Section -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label">
+                                <i class="fas fa-user"></i> Name of Accused *
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="name" 
+                                name="name" 
+                                required
+                                placeholder="Full name of accused"
+                            >
+                            <div class="invalid-feedback">Name is required</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="alias" class="form-label">
+                                <i class="fas fa-mask"></i> Alias/Nickname
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="alias" 
+                                name="alias" 
+                                placeholder="Also known as"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="case_number" class="form-label">
+                                <i class="fas fa-hashtag"></i> Case Number *
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="case_number" 
+                                name="case_number" 
+                                required
+                                placeholder="e.g., CR-2024-001"
+                            >
+                            <div class="invalid-feedback">Case number is required</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="offense" class="form-label">
+                                <i class="fas fa-balance-scale"></i> Offense *
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="offense" 
+                                name="offense" 
+                                required
+                                placeholder="e.g., Robbery, Drug Trafficking"
+                            >
+                            <div class="invalid-feedback">Offense is required</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="court" class="form-label">
+                                <i class="fas fa-building"></i> Court *
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="court" 
+                                name="court" 
+                                required
+                                placeholder="Court name"
+                            >
+                            <div class="invalid-feedback">Court is required</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="judge" class="form-label">
+                                <i class="fas fa-gavel"></i> Judge *
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="judge" 
+                                name="judge" 
+                                required
+                                placeholder="Judge's name"
+                            >
+                            <div class="invalid-feedback">Judge name is required</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date_issued" class="form-label">
+                                <i class="fas fa-calendar"></i> Date Issued *
+                            </label>
+                            <input 
+                                type="date" 
+                                class="form-control" 
+                                id="date_issued" 
+                                name="date_issued" 
+                                required
+                            >
+                            <div class="invalid-feedback">Date issued is required</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="barangay" class="form-label">
+                                <i class="fas fa-map-marker-alt"></i> Barangay *
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="barangay" 
+                                name="barangay" 
+                                required
+                                placeholder="Barangay name"
+                            >
+                            <div class="invalid-feedback">Barangay is required</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="address" class="form-label">
+                            <i class="fas fa-home"></i> Address *
+                        </label>
+                        <textarea 
+                            class="form-control" 
+                            id="address" 
+                            name="address" 
+                            rows="3"
+                            required
+                            placeholder="Full address of the accused"
+                        ></textarea>
+                        <div class="invalid-feedback">Address is required</div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('warrant_list') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save"></i> Create Warrant with Photo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function previewImage(event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById('previewImg');
+        const noImage = document.getElementById('noImageText');
+        
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                noImage.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            preview.style.display = 'none';
+            noImage.style.display = 'block';
+        }
+    }
+
+    // Bootstrap form validation
+    (function () {
+        'use strict';
+        window.addEventListener('load', function () {
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        }, false);
+    })();
+</script>
+{% endblock %}

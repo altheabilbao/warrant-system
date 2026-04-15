@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Warrant Status{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light border-0">
+                <h3 class="mb-0">
+                    <i class="fas fa-sync-alt text-primary"></i> Update Warrant Status
+                </h3>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info mb-4" role="alert">
+                    <strong><i class="fas fa-info-circle"></i> Warrant:</strong> {{ warrant.name }}<br>
+                    <strong>Case No:</strong> {{ warrant.case_number }}<br>
+                    <strong>Current Status:</strong> 
+                    <span class="badge 
+                        {% if warrant.status == 'Served' %}
+                            bg-success
+                        {% elif warrant.status == 'Pending' %}
+                            bg-warning
+                        {% elif warrant.status == 'Unserved' %}
+                            bg-danger
+                        {% else %}
+                            bg-secondary
+                        {% endif %}
+                    ">
+                        {{ warrant.status }}
+                    </span>
+                </div>
+
+                <form method="POST" class="needs-validation" novalidate>
+                    <div class="mb-4">
+                        <label for="status" class="form-label">
+                            <i class="fas fa-flag"></i> New Status *
+                        </label>
+                        <select 
+                            class="form-select form-control-lg" 
+                            id="status" 
+                            name="status" 
+                            required
+                            onchange="toggleServedFields()"
+                        >
+                            <option value="">-- Select Status --</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Served">Served</option>
+                            <option value="Unserved">Unserved</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <div class="invalid-feedback">Status is required</div>
+                    </div>
+
+                    <!-- Fields that appear only when "Served" is selected -->
+                    <div id="servedFields" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="date_served" class="form-label">
+                                    <i class="fas fa-calendar-check"></i> Date Served *
+                                </label>
+                                <input 
+                                    type="date" 
+                                    class="form-control" 
+                                    id="date_served" 
+                                    name="date_served"
+                                >
+                                <div class="invalid-feedback">Date served is required</div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="place_served" class="form-label">
+                                    <i class="fas fa-map-marker-alt"></i> Place Served
+                                </label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="place_served" 
+                                    name="place_served"
+                                    placeholder="Where the warrant was served"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="remarks" class="form-label">
+                                <i class="fas fa-sticky-note"></i> Remarks/Notes
+                            </label>
+                            <textarea 
+                                class="form-control" 
+                                id="remarks" 
+                                name="remarks" 
+                                rows="4"
+                                placeholder="Any additional information about the service..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Remarks for other statuses -->
+                    <div id="otherRemarks" style="display: none;">
+                        <div class="mb-3">
+                            <label for="remarks" class="form-label">
+                                <i class="fas fa-sticky-note"></i> Remarks/Notes
+                            </label>
+                            <textarea 
+                                class="form-control" 
+                                id="remarks_other" 
+                                name="remarks" 
+                                rows="4"
+                                placeholder="Any additional information..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('view_warrant', warrant_id=warrant.warrant_id) }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-check-circle"></i> Update Status
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleServedFields() {
+        const status = document.getElementById('status').value;
+        const servedFields = document.getElementById('servedFields');
+        const otherRemarks = document.getElementById('otherRemarks');
+        
+        if (status === 'Served') {
+            servedFields.style.display = 'block';
+            otherRemarks.style.display = 'none';
+            document.getElementById('date_served').required = true;
+        } else if (status && status !== '') {
+            servedFields.style.display = 'none';
+            otherRemarks.style.display = 'block';
+            document.getElementById('date_served').required = false;
+        } else {
+            servedFields.style.display = 'none';
+            otherRemarks.style.display = 'none';
+            document.getElementById('date_served').required = false;
+        }
+    }
+
+    // Bootstrap form validation
+    (function () {
+        'use strict';
+        window.addEventListener('load', function () {
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    // Validate date_served if status is Served
+                    if (document.getElementById('status').value === 'Served') {
+                        if (!document.getElementById('date_served').value) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            document.getElementById('date_served').classList.add('is-invalid');
+                        }
+                    }
+                    
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        }, false);
+    })();
+</script>
+{% endblock %}

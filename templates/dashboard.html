@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header mb-4">
+    <h1 class="display-5">
+        <i class="fas fa-chart-line text-primary"></i> Dashboard
+    </h1>
+    <p class="text-muted">Welcome, {{ session.get('name') }}! ({{ session.get('role') }})</p>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Total Warrants Card -->
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body text-center">
+                <div class="stat-icon bg-primary bg-opacity-10 mb-3">
+                    <i class="fas fa-file-contract text-primary"></i>
+                </div>
+                <h3 class="stat-number">{{ total }}</h3>
+                <p class="text-muted mb-0">Total Warrants</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Warrants Card -->
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body text-center">
+                <div class="stat-icon bg-warning bg-opacity-10 mb-3">
+                    <i class="fas fa-hourglass-half text-warning"></i>
+                </div>
+                <h3 class="stat-number">{{ pending }}</h3>
+                <p class="text-muted mb-0">Pending</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Served Warrants Card -->
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body text-center">
+                <div class="stat-icon bg-success bg-opacity-10 mb-3">
+                    <i class="fas fa-check-circle text-success"></i>
+                </div>
+                <h3 class="stat-number">{{ served }}</h3>
+                <p class="text-muted mb-0">Served</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unserved Warrants Card -->
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body text-center">
+                <div class="stat-icon bg-danger bg-opacity-10 mb-3">
+                    <i class="fas fa-times-circle text-danger"></i>
+                </div>
+                <h3 class="stat-number">{{ unserved }}</h3>
+                <p class="text-muted mb-0">Unserved</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-light border-0">
+        <h5 class="mb-0">
+            <i class="fas fa-flash"></i> Quick Actions
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <a href="{{ url_for('warrant_list') }}" class="btn btn-outline-primary w-100">
+                    <i class="fas fa-list"></i> View All Warrants
+                </a>
+            </div>
+            {% if session.get('role') in ['Admin', 'Warrant Officer'] %}
+            <div class="col-md-4">
+                <a href="{{ url_for('new_warrant') }}" class="btn btn-primary w-100">
+                    <i class="fas fa-plus"></i> Create New Warrant
+                </a>
+            </div>
+            {% endif %}
+            <div class="col-md-4">
+                <a href="{{ url_for('search') }}" class="btn btn-outline-secondary w-100">
+                    <i class="fas fa-search"></i> Search Warrants
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+    }
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 5px;
+    }
+</style>
+{% endblock %}
